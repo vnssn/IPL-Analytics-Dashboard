@@ -12,8 +12,6 @@ source = Path(__file__).with_name("deliveries.parquet")
 @st.cache_resource
 def load(path, stamp):
     df = pd.read_parquet(path)
-    df.loc[df.wicket_kind=="retired out","bowler_wicket"] = 0
-    df.loc[df.match_won_by=="Unknown","match_won_by"] = None
     names = {"Rising Pune Supergiants":"Rising Pune Supergiant","Royal Challengers Bangalore":"Royal Challengers Bengaluru",
              "Delhi Daredevils":"Delhi Capitals", "Kings XI Punjab":"Punjab Kings"}
     for key in ["batting_team","bowling_team","match_won_by","toss_winner"]:
@@ -51,7 +49,7 @@ if not source.exists():
     st.stop()
 stamp = source.stat().st_mtime
 data = load(source, stamp)
-st.sidebar.caption("[Dataset source · IPL-Analytics-Dashboard](https://github.com/AyushRaj2506/IPL-Analytics-Dashboard)")
+st.sidebar.caption("Data from [Cricsheet](https://cricsheet.org/) · [ODC-By 1.0](https://opendatacommons.org/licenses/by/1-0/)")
 st.sidebar.title("Crease / IPL")
 page = st.sidebar.radio("Analysis", ["Season overview","Head to head","Players","Match phases","Chase predictor"])
 st.title(page)

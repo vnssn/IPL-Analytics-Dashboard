@@ -11,6 +11,10 @@ Use Python 3.12 in a virtual environment from the repository root.
     python -m pip install -r dashboard-requirements.txt
     python -m streamlit run dashboard.py
 
-## Data and scope
+## Match data
 
-The compact delivery table uses selected columns from [AyushRaj2506/IPL-Analytics-Dashboard](https://github.com/AyushRaj2506/IPL-Analytics-Dashboard/tree/cc6cb44b2652611d7fdd0632c7df26b1e87f9b29/data), originally committed by [anishTB](https://github.com/anishTB). The predictor trains on earlier seasons and tests on the most recent season. It excludes revised targets, unknown winners and super overs.
+The dashboard uses [Cricsheet IPL match records](https://cricsheet.org/downloads/ipl_json.zip) under the [Open Data Commons Attribution License](CRICSHEET-LICENSE.txt). To rebuild the delivery table from a downloaded archive, run:
+
+    python prepare.py ipl_json.zip
+
+The predictor trains on earlier seasons and tests on the most recent season. It excludes revised targets, unknown winners and super overs.
